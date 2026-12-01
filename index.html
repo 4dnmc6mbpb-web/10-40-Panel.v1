@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 40 Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif;padding:24px}
+header{padding:25px 0}
+h1{font-size:30px;margin:0;color:#72e6a1}
+p{color:#aab3c5}
+.card{background:#171f35;border:1px solid #293650;border-radius:18px;padding:20px;margin:18px 0}
+button{background:#42c985;color:#07150e;border:0;border-radius:12px;padding:14px 20px;font-weight:bold;width:100%;font-size:16px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #39445c;background:#0b1020;color:white;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>10 40 PANEL</h1>
+<p>My Personal IPA App Management Panel</p>
+</header>
+<div class="card">
+<h2>Welcome Admin 👋</h2>
+<p>Your personal app management dashboard.</p>
+</div>
+<div class="card">
+<h2>📱 Add IPA App</h2>
+<input id="appname" placeholder="Enter app name">
+<input id="appurl" placeholder="Enter IPA download URL">
+<button onclick="addApp()">Add App</button>
+</div>
+<div class="card">
+<h2>My Applications</h2>
+<div id="apps">No apps added yet.</div>
+</div>
+<script>
+function addApp(){
+let name=document.getElementById('appname').value.trim();
+let url=document.getElementById('appurl').value.trim();
+if(!name||!url){alert('Enter app name and URL');return}
+let a=document.createElement('a');
+a.href=url;
+a.textContent='⬇ '+name;
+a.style.display='block';
+a.style.color='#72e6a1';
+a.style.padding='12px';
+a.style.wordBreak='break-all';
+document.getElementById('apps').appendChild(a);
+document.getElementById('appname').value='';
+document.getElementById('appurl').value='';
+}
+</script>
+</body>
+</html>
